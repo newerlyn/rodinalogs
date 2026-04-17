@@ -1,0 +1,14 @@
+export default {
+    async fetch(request, env) {
+        const url = new URL(request.url);
+        
+        // Изменяем хост с вашего воркера на оригинальный API Telegram
+        url.host = 'api.telegram.org';
+        
+        // Отправляем изменённый запрос к Telegram
+        const response = await fetch(url.toString(), request);
+        
+        // Возвращаем ответ обратно в ваш скрипт
+        return response;
+    }
+}
